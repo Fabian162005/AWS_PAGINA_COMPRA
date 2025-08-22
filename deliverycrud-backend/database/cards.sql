@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS cards (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    card_type VARCHAR(20) NOT NULL,
+    card_number_encrypted TEXT NOT NULL,
+    card_name VARCHAR(100) NOT NULL,
+    expiry_date_encrypted TEXT NOT NULL,
+    cvv_encrypted TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+); 
