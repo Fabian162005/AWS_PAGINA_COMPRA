@@ -1,26 +1,25 @@
 /* eslint-disable no-unused-vars */
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Menu, ShoppingCart, User } from 'lucide-react';
-import { FaSearch } from 'react-icons/fa';
+import { Menu, ShoppingCart, User, X, Search } from 'lucide-react';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import Cart from '../../pages/Cart';
 import MobileMenu from './MobileMenu';
 import { useAuth } from '../../context/AuthContext';
-import Chatbot from '../chatbot/Chatbot';
 
 const categories = [
-    { label: '📱 Tecnologia', path: '/tecnologia' },
-    { label: '🍔 Comida', path: '/comida' },
-    { label: '🐶 Mascotas', path: '/mascotas' },
-    { label: '💊 Farmacia', path: '/farmacia' },
+    { label: '👗 Vestidos', path: '/tecnologia' },
+    { label: ' Blusa', path: '/comida' },
+    { label: ' Faldas', path: '/mascotas' },
+    { label: '📿 Accesorios', path: '/farmacia' },
 ];
 
 const Navbar = () => {
     const [menuOpen, setMenuOpen] = useState(false);
     const [showCart, setShowCart] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
+    const [searchExpanded, setSearchExpanded] = useState(false);
     const navigate = useNavigate();
     const location = useLocation();
     const { user, logout } = useAuth();
@@ -31,6 +30,7 @@ const Navbar = () => {
         e.preventDefault();
         if (searchQuery.trim()) {
             navigate(`/busqueda?query=${encodeURIComponent(searchQuery.trim())}`);
+            setSearchExpanded(false);
         }
     };
 
@@ -45,88 +45,94 @@ const Navbar = () => {
         return null;
     }
 
-    // Rutas donde se debe mostrar el Chatbot
-    const chatbotVisibleRoutes = ['/', '/tecnologia', '/comida', '/mascotas', '/farmacia', '/busqueda'];
-    const showChatbot = chatbotVisibleRoutes.includes(location.pathname);
-
     return (
-        <header className="bg-[#2563eb] shadow-2xl w-full transition-all duration-300" style={{ width: '100vw', maxWidth: '100%' }}>
-            <div className="max-w-6xl mx-auto px-6 flex items-center justify-between h-20" style={{ width: '100%' }}>
-                {/* Botón de menú siempre visible */}
-                <button onClick={toggleMenu} className="text-white text-2xl mr-7 hover:text-gray-200 transition drop-shadow-lg"><Menu /></button>
+        <header className="bg-gradient-to-r from-[#0B7BAF] via-[#5D4BA8] to-[#d67fc3] shadow-xl w-full transition-all duration-300 sticky top-0 z-50" style={{ width: '100vw', maxWidth: '100%' }}>
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16" style={{ width: '100%' }}>
+                {/* Logo y menú móvil */}
+                <div className="flex items-center">
 
-                <Link to="/" className="text-2xl font-bold flex items-center gap-1">
-                    <span className="text-white">QuickDelivery</span>
-                </Link>
 
-                {/* Buscador solo en desktop */}
-                <motion.div
-                    className="hidden md:flex items-center w-80 bg-white/10 rounded-full px-4 py-2 shadow-inner"
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.2 }}
-                >
-                    <form onSubmit={handleSearch} className="flex items-center w-full">
-                        <FaSearch className="text-white cursor-pointer font-bold hover:text-gray-200" onClick={handleSearch} />
-                        <input
-                            type="text"
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder="Buscar productos..."
-                            className="bg-transparent w-full outline-none ml-2 text-white placeholder-white font-bold"
-                        />
-                    </form>
-                </motion.div>
-
-                {/* Iconos solo en mobile */}
-                <div className="flex items-center space-x-4 md:hidden">
-                    <form onSubmit={handleSearch} className="flex items-center">
-                        <input
-                            type="text"
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder="Buscar..."
-                            className="bg-white/20 backdrop-blur-md rounded-full px-3 py-1 text-white placeholder-white w-32 font-bold"
-                        />
-                        <FaSearch className="w-5 h-5 text-white ml-2 cursor-pointer hover:text-gray-200" onClick={handleSearch} />
-                    </form>
-                    <Link to={user ? "/perfil" : "/login"}>
-                        <User className="w-5 h-5 text-white hover:text-gray-200" />
+                    <Link to="/" className="text-2xl font-bold flex items-center">
+                        <span className="text-white bg-[#0B7BAF] px-3 py-1 rounded-lg shadow-md">Moon </span>
+                        <span className="text-white bg-[#C50C9E] px-3 py-1 rounded-r-lg ml-0.5 shadow-md">Fashion</span>
                     </Link>
-                    <button onClick={() => setShowCart(true)}>
-                        <ShoppingCart className="w-5 h-5 text-white hover:text-gray-200" />
+                </div>
+
+                {/* Categorías en desktop */}
+                <nav className="hidden md:flex items-center space-x-1">
+                    {categories.map((cat) => (
+                        <motion.button
+                            key={cat.label}
+                            whileHover={{ scale: 1.05 }}
+                            whileTap={{ scale: 0.95 }}
+                            onClick={() => navigate(cat.path)}
+                            className="text-white hover:bg-[#5D4BA8] px-4 py-2 rounded-lg transition font-medium text-sm"
+                        >
+                            {cat.label}
+                        </motion.button>
+                    ))}
+                </nav>
+
+       
+
+                {/* Botones de acción */}
+                <div className="flex items-center space-x-4 md:space-x-6">
+                    {/* Botón de búsqueda móvil */}
+                    <button 
+                        onClick={() => setSearchExpanded(true)}
+                        className="md:hidden text-white p-2 rounded-lg hover:bg-[#5D4BA8] transition"
+                    >
+                        <Search size={20} />
+                    </button>
+
+                    {/* Iconos de usuario y carrito */}
+                    <Link to={user ? "/perfil" : "/login"} className="text-white p-2 rounded-lg hover:bg-[#5D4BA8] transition hidden sm:block">
+                        <User size={20} />
+                    </Link>
+
+                    <button 
+                        onClick={() => setShowCart(true)} 
+                        className="relative text-white p-2 rounded-lg hover:bg-[#b5a8e7] transition"
+                    >
+                        <ShoppingCart size={20} />
+                        <span className="absolute -top-1 -right-1 bg-white text-[#dd9ccf] rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold shadow-md">
+                            3
+                        </span>
                     </button>
                 </div>
 
-                {/* Menú de categorías y otros iconos en desktop */}
-                <nav className="hidden md:flex items-center space-x-6">
-                    <DropdownMenu.Root>
-                        <DropdownMenu.Trigger asChild>
-                            <button className="text-white hover:text-gray-200 transition drop-shadow-lg">Categorías</button>
-                        </DropdownMenu.Trigger>
-                        <DropdownMenu.Portal>
-                            <DropdownMenu.Content className="bg-white text-[#2563eb] shadow-lg rounded p-2 space-y-1 text-sm border border-gray-200 z-[100]">
-                                {categories.map((cat) => (
-                                    <DropdownMenu.Item
-                                        key={cat.label}
-                                        className="px-3 py-1 hover:bg-gray-100 cursor-pointer rounded transition"
-                                        onSelect={() => navigate(cat.path)}
-                                    >
-                                        {cat.label}
-                                    </DropdownMenu.Item>
-                                ))}
-                            </DropdownMenu.Content>
-                        </DropdownMenu.Portal>
-                    </DropdownMenu.Root>
-
-                    <Link to={user ? "/perfil" : "/login"}>
-                        <User className="w-5 h-5 text-white hover:text-gray-200 transition" />
-                    </Link>
-
-                    <button onClick={() => setShowCart(true)}>
-                        <ShoppingCart className="w-5 h-5 text-white hover:text-gray-200 transition" />
-                    </button>
-                </nav>
+                {/* Buscador móvil expandible */}
+                <AnimatePresence>
+                    {searchExpanded && (
+                        <motion.div 
+                            className="md:hidden absolute left-0 top-0 w-full h-full bg-gradient-to-r from-[#0B7BAF] via-[#5D4BA8] to-[#C50C9E] flex items-center px-4 z-10"
+                            initial={{ opacity: 0, y: -10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -10 }}
+                        >
+                            <form onSubmit={handleSearch} className="flex items-center w-full">
+                                <button 
+                                    type="button" 
+                                    onClick={() => setSearchExpanded(false)}
+                                    className="text-white mr-2"
+                                >
+                                    <X size={20} />
+                                </button>
+                                <input
+                                    type="text"
+                                    value={searchQuery}
+                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                    placeholder="Buscar productos..."
+                                    className="bg-white/20 rounded-full px-4 py-2 text-white placeholder-white/80 w-full outline-none font-medium"
+                                    autoFocus
+                                />
+                                <button type="submit" className="text-white ml-2">
+                                    <Search size={20} />
+                                </button>
+                            </form>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
             </div>
 
             <Cart isOpen={showCart} onClose={() => setShowCart(false)} />
@@ -137,7 +143,6 @@ const Navbar = () => {
                 user={user}
                 handleLogout={logout}
             />
-            {showChatbot && <Chatbot cartOpen={showCart} />}
         </header>
     );
 };

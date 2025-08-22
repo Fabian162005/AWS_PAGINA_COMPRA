@@ -846,66 +846,9 @@ const renderChatHistory = () => (
   if (!user && !loading) {
     return (
       <>
-        {/* BOTÓN FLOTA DEL CHAT */}
-        <button
-          onClick={() => {
-            setIsOpen(o => !o);
-          }}
-          className="fixed bottom-6 right-6 z-50 w-16 h-16 rounded-full flex items-center justify-center bg-blue-600 hover:bg-blue-700 shadow-lg animate-bounce"
-        >
-          <FaRobot className="text-white text-2xl" />
-        </button>
+      
 
-        {/* ROBOT ANIMADO FLOTANTE SOLO CUANDO EL CHATBOT NO ESTÁ ABIERTO */}
-{!isOpen && showRobot && (
-  <img
-    src="/img/chatrobot5.webp"
-    alt="Asistente chatbot"
-    className={`fixed bottom-4 left-0 z-50 w-48 pointer-events-none ${isAnimated ? "animate-ride-stop" : ""}`}
-  />
-)}
-        {/* BURBUJA DE BIENVENIDA */}
-        {showBubble && !isOpen && (
-          <div
-            className="fixed bottom-[222px] right-[40px] z-50 bg-white text-gray-800 text-sm px-4 py-2 rounded-xl shadow-md animate-fadeIn transition-opacity duration-1000 w-64 text-center border border-black"
-          >
-            Bienvenido a la Página de <strong>QuickDelivery</strong>:<br />
-            <span className="text-blue-600 font-semibold">
-              Si presionas aquí, mi compañero; <strong>"ROBOTQUICK"</strong> te ayudará con tu pedido.
-            </span>
-            <div className="text-2xl mt-1 animate-wiggle">👉</div>
-
-            <div className="absolute bottom-[-12px] left-1/2 -translate-x-1/2 w-0 h-0 
-              border-l-8 border-r-8 border-t-[10px] 
-              border-l-transparent border-r-transparent 
-              border-t-white 
-              after:content-[''] after:absolute after:-top-[1px] after:left-[-8px] 
-              after:border-l-8 after:border-r-8 after:border-t-[10px] 
-              after:border-l-transparent after:border-r-transparent 
-              after:border-t-black"
-            />
-          </div>
-        )}
-
-        {isOpen && (
-          <div className="fixed bottom-24 right-6 w-80 max-h-[90vh] bg-white shadow-2xl rounded-xl flex flex-col z-40 border border-blue-200">
-            <div
-              className="p-3 font-bold text-white text-center rounded-t-xl"
-              style={{ backgroundColor: COLOR_PRIMARY }}
-            >
-              🤖 "CHAT CON ROBOTQUICK"
-            </div>
-            <div className="flex-1 p-6 text-center">
-              <FaRobot className="text-6xl text-blue-400 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-gray-800 mb-2">
-                ¡Inicia sesión para chatear!
-              </h3>
-              <p className="text-sm text-gray-600">
-                Para usar el chatbot y guardar tus conversaciones, necesitas iniciar sesión en tu cuenta.
-              </p>
-            </div>
-          </div>
-        )}
+    
       </>
     );
   }

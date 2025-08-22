@@ -1,4 +1,4 @@
-import { pool } from '../database/db.js';
+import pool from '../database/db.js';
 import crypto from 'crypto';
 import dotenv from 'dotenv';
 

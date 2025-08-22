@@ -1,15 +1,17 @@
-import express from 'express';
-import { registerUser, loginUser, verifyToken, updateDisplayName } from '../controllers/userController.js';
-import { authMiddleware } from '../middleware/authMiddleware.js';
+import { Router } from 'express';
 
-const router = express.Router();
+import { registerUser, loginUser } from '../controllers/userController.js';
+
+
+
+const router = Router();
+
+
 
 router.post('/register', registerUser);
-router.post('/login', loginUser);
-router.get('/verify', authMiddleware, verifyToken);
-router.get('/profile', authMiddleware, verifyToken);
 
-// ESTA ES LA RUTA CORRECTA PARA displayName:
-router.put('/:userId/displayName', updateDisplayName);
+router.post('/login', loginUser);
+
+
 
 export default router;

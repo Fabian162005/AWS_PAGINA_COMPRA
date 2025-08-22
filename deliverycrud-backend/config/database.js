@@ -4,10 +4,10 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 export const pool = mysql.createPool({
-    host: 'localhost',
-    user: 'root',
+    host: 'dbnizama.cvd3mh6xvkcf.us-east-1.rds.amazonaws.com',
+    user: 'admin',
     password: '',
-    database: 'deliverycrud',
+    database: 'tienda_aws',
     port: 3307,
     waitForConnections: true,
     connectionLimit: 10,

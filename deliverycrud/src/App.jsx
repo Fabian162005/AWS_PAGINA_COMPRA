@@ -25,8 +25,6 @@ const noNavbarFooterRoutes = [
       {/*Chatbot se muestra en todas las rutas excepto en login */}
       {!hideNavbarFooter && <Chatbot />}
 
-
-      {location.pathname === "/" && <Footer />}
     </>
   );
 }

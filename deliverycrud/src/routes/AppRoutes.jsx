@@ -1,29 +1,41 @@
 import { Routes, Route } from "react-router-dom";
 import Home from "../pages/Home";
-import Comida from "../pages/Comida";
+import Vestidos from "../pages/Vestidos";
 import ProductDetails from "../pages/ProductDetails";
-import Tecnologia from "../pages/Tecnologia";
-import Farmacia from "../pages/Farmacia";
-import Mascotas from "../pages/Mascotas";
+import Blusas from "../pages/Blusas";
+import Faldas from "../pages/Faldas";
+import Accesorios from "../pages/accesorios";
 import Perfil from "../pages/Perfil";
 import Login from "../pages/Login";
+import Register from "../pages/Register";  // ✅ Agregado
 import Checkout from "../pages/Checkout";
 import Busqueda from "../components/layout/Busqueda";
-import PrivateRoute from "../components/auth/PrivateRoute"; // <-- Agrega esto
+import PrivateRoute from "../components/auth/PrivateRoute";
+
+// ✅ Admin
+import AdminDashboard from "../pages/admin/AdminDashboard";
+import AddProduct from "../pages/admin/AddProduct";
+import ManageProducts from "../pages/admin/ManageProducts";
 
 function AppRoutes() {
     return (
         <Routes>
+            {/* 🔹 Página principal */}
             <Route path="/" element={<Home />} />
-            <Route path="/comida" element={<Comida />} />
-            <Route path="/tecnologia" element={<Tecnologia />} />
-            <Route path="/farmacia" element={<Farmacia />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/mascotas" element={<Mascotas />} />
+
+            {/* 🔹 Catálogo */}
+            <Route path="/vestidos" element={<Vestidos />} />
+            <Route path="/blusas" element={<Blusas />} />
+            <Route path="/faldas" element={<Faldas />} />
+            <Route path="/accesorios" element={<Accesorios />} />
             <Route path="/products/:categoria/:id" element={<ProductDetails />} />            
+
+            {/* 🔹 Búsqueda y Login */}
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} /> {/* ✅ Agregado */}
             <Route path="/busqueda" element={<Busqueda />} />
 
-            {/* Rutas protegidas */}
+            {/* 🔹 Rutas protegidas */}
             <Route
                 path="/perfil"
                 element={
@@ -40,6 +52,11 @@ function AppRoutes() {
                     </PrivateRoute>
                 }
             />
+
+            {/* 🔹 Admin */}
+            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/add-product" element={<AddProduct />} />
+            <Route path="/admin/manage-products" element={<ManageProducts />} />
         </Routes>
     );
 }

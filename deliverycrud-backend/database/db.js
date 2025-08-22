@@ -1,32 +1,30 @@
-import mysql from 'mysql2/promise';
+import mysql from 'mysql2';
 import dotenv from 'dotenv';
 
 dotenv.config();
 
 const pool = mysql.createPool({
-    host: 'localhost',
-    port: 3307,
-    user: 'root',
-    password: '',
-    database: 'deliverycrud',
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    port: process.env.DB_PORT || 3307,
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0
 });
 
-// Función para verificar la conexión
 const testConnection = async () => {
-    try {
-        const connection = await pool.getConnection();
-        console.log('Conexión a la base de datos establecida correctamente');
-        connection.release();
-    } catch (error) {
-        console.error('Error al conectar con la base de datos:', error);
-        process.exit(1); // Terminar el proceso si no se puede conectar
-    }
+  try {
+    const connection = await pool.getConnection();
+    await connection.ping(); // testea conexión
+    console.log("✅ Conectado a Aurora RDS correctamente");
+    connection.release();    // ✅ aquí sí funciona, porque es una conexión real
+  } catch (err) {
+    console.error("❌ Error al conectar con Aurora RDS:", err);
+    process.exit(1);
+  }
 };
 
-// Verificar la conexión al iniciar
-testConnection();
 
-export { pool }; 
+export default pool.promise();

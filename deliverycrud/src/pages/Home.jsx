@@ -1,322 +1,362 @@
-/* eslint-disable no-unused-vars */
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import Slider from '../components/layout/Slider';
-import SlickSlider from 'react-slick';
-import { motion } from 'framer-motion';
-import { FaLaptop, FaHamburger, FaDog, FaPills, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-
-
-// Flechas personalizadas para el carrusel
-const PrevArrow = ({ onClick }) => (
-  <button
-    onClick={onClick}
-    className="absolute left-0 z-10 top-1/2 transform -translate-y-1/2 bg-blue-600 text-white p-3 rounded-full shadow hover:bg-blue-700 transition"
-  >
-    <FaChevronLeft />
-  </button>
-);
-
-const NextArrow = ({ onClick }) => (
-  <button
-    onClick={onClick}
-    className="absolute right-0 z-10 top-1/2 transform -translate-y-1/2 bg-blue-600 text-white p-3 rounded-full shadow hover:bg-blue-700 transition"
-  >
-    <FaChevronRight />
-  </button>
-);
+import { ChevronLeft, ChevronRight, ShoppingBag, Star, Truck, Shield, RotateCw, Heart } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const Home = () => {
-    const categories = [
-        { 
-            name: "Tecnología", 
-            icon: <FaLaptop />, 
-            path: "/tecnologia", 
-            description: "Encuentra los mejores gadgets y dispositivos electrónicos.",
-            emoji: "💻",
-            title: "Vanguardia Digital",
-            desc: "Innovación en tus manos. Tecnología que transforma tu día."
-        },
-        { 
-            name: "Comida", 
-            icon: <FaHamburger />, 
-            path: "/comida", 
-            description: "Disfruta de los mejores platos y comida de calidad.",
-            emoji: "🍔",
-            title: "Sabor Imparable",
-            desc: "Comidas rápidas, sabrosas y perfectas para cualquier momento."
-        },
-        { 
-            name: "Mascotas", 
-            icon: <FaDog />, 
-            path: "/mascotas", 
-            description: "Todo lo necesario para tus amigos peludos.",
-            emoji: "🐾",
-            title: "Mimos Peludos",
-            desc: "Todo lo que tus mascotas necesitan para vivir felices y saludables."
-        },
-        { 
-            name: "Farmacia", 
-            icon: <FaPills />, 
-            path: "/farmacia", 
-            description: "Productos de salud y bienestar para ti y tu familia.",
-            emoji: "💊",
-            title: "Salud a Un Clic",
-            desc: "Bienestar instantáneo para ti y tu familia, sin complicaciones."
-        }
-    ];
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
 
-    const features = [
-        {
-            title: "Tecnología",
-            text: "Desde smartphones, computadoras, hasta gadgets innovadores. Descubre productos que mejoran tu día a día."
-        },
-        {
-            title: "Comida",
-            text: "Disfruta de un menú delicioso que incluye opciones saludables, rápidas y sabrosas para todos los gustos."
-        },
-        {
-            title: "Mascotas",
-            text: "Encuentra comida, juguetes y artículos de cuidado para tus mascotas, para que siempre estén felices y saludables."
-        },
-        {
-            title: "Farmacia",
-            text: "Productos farmacéuticos esenciales para tu salud, suplementos y productos de cuidado personal a tu alcance."
-        }
-    ];
+  // Datos de productos
+  const products = [
+    {
+      id: 1,
+      name: "Vestido Floral Veraniego",
+      price: 59.99,
+      oldPrice: 79.99,
+      image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=774&q=80",
+      rating: 4.8,
+      category: "Vestidos"
+    },
+  ];
 
-    const benefits = [
-        {
-            icon: "🚚",
-            title: "Envío Rápido",
-            desc: "Tu pedido llega en tiempo récord, sin complicaciones.",
-        },
-        {
-            icon: "📦",
-            title: "Empaque Seguro",
-            desc: "Nos aseguramos de que todo llegue en perfectas condiciones.",
-        },
-        {
-            icon: "⭐",
-            title: "Clientes Felices",
-            desc: "Nuestra prioridad es tu satisfacción y confianza.",
-        },
-    ];
+  // Slides del carrusel
+  const slides = [
+    {
+      title: "Nueva Colección Primavera-Verano",
+      subtitle: "Descubre las últimas tendencias en moda femenina",
+      image: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1770&q=80",
+      cta: "Comprar ahora",
+      bg: "linear-gradient(to right, rgba(11, 123, 175, 0.8), rgba(93, 75, 168, 0.8), rgba(197, 12, 158, 0.8))"
+    },
+    {
+      title: "Hasta 50% de Descuento",
+      subtitle: "En toda nuestra colección de vestidos",
+      image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1773&q=80",
+      cta: "Ver ofertas",
+      bg: "linear-gradient(to right, rgba(197, 12, 158, 0.8), rgba(11, 123, 175, 0.8), rgba(93, 75, 168, 0.8))"
+    },
+    {
+      title: "Envío Gratis en Todas las Compras",
+      subtitle: "Solo por tiempo limitado",
+      image: "https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1770&q=80",
+      cta: "Descubrir más",
+      bg: "linear-gradient(to right, rgba(93, 75, 168, 0.8), rgba(197, 12, 158, 0.8), rgba(11, 123, 175, 0.8))"
+    }
+  ];
 
-    const faqs = [
-        {
-            question: "¿Cómo realizar un pedido?",
-            answer: "Selecciona la categoría de productos que deseas, agrega los productos a tu carrito y sigue el proceso de pago."
-        },
-        {
-            question: "¿Puedo devolver un producto?",
-            answer: "Sí, si el producto no cumple con tus expectativas o está defectuoso, puedes devolverlo siguiendo nuestra política de devoluciones."
-        },
-        {
-            question: "¿Cuánto tiempo tarda el envío?",
-            answer: "Los envíos pueden tardar entre 1 y 5 días hábiles, dependiendo de tu ubicación."
-        }
-    ];
 
-    return (
-        <div className="w-full font-sans text-gray-800">
-            {/* Slider */}
-            <section className="mb-0 mt-0">
-                <Slider />
-            </section>
-            {/* Sección Introductoria Destacada */}
-            <section className="mt-0 px-6 bg-[#f0f4ff] text-center py-12">
-                <motion.h1 
-                    className="text-5xl font-extrabold mb-6 text-slate-900"
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                >
-                    Pide lo que quieras sin salir, con un solo click, te va a venir.
-                </motion.h1>
-                <motion.p 
-                    className="text-lg max-w-3xl mx-auto text-slate-600"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
-                >
-                    Explora todos los productos que tenemos disponibles para ti: tecnología, comida, mascotas, salud ¡y más!
-                </motion.p>
-            </section>
+const categories = [
+  {
+    name: "Vestidos",
+    path: "/vestidos",
+    image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    items: "125 productos"
+  }
+];
 
-            {/* Categorías Mejoradas */}
-            <section className="py-8 px-6 bg-[#f0f4ff]" id="categorias">
-                <motion.h2 
-                    className="text-4xl font-extrabold text-center text-black mb-14"
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                >
-                    Explora nuestras experiencias
-                </motion.h2>
+  // Efecto para el carrusel automático
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
+    }, 5000);
+    return () => clearTimeout(timer);
+  }, [currentSlide, slides.length]);
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
-                    {categories.map((category, index) => (
-                        <motion.div
-                            key={index}
-                            whileHover={{ scale: 1.05, y: -8 }}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.1 * index }}
-                        >
-                            <Link
-                                to={category.path}
-                                className="rounded-3xl p-8 border border-slate-200 bg-white shadow-md hover:shadow-xl transition-all transform text-center block"
-                            >
-                                <div className="text-6xl mb-4 animate-bounce">{category.emoji}</div>
-                                <h3 className="text-2xl font-bold mb-2 text-slate-800">{category.title}</h3>
-                                <p className="text-slate-600">{category.desc}</p>
-                            </Link>
-                        </motion.div>
-                    ))}
-                </div>
-            </section>
+  // Efecto para animación de aparición
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
 
-            {/* Sección de Beneficios */}
-            <section className="py-20 px-6 bg-[#fef8f3]" id="beneficios">
-                <motion.h2 
-                    className="text-4xl font-extrabold text-center text-black mb-12"
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                >
-                    ¿Por qué elegirnos?
-                </motion.h2>
-                <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {benefits.map((item, index) => (
-                        <motion.div
-                            key={index}
-                            className="bg-white rounded-xl shadow-md hover:shadow-lg transition-all p-8 text-center"
-                            whileHover={{ scale: 1.03 }}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.1 * index }}
-                        >
-                            <div className="text-5xl mb-4">{item.icon}</div>
-                            <h3 className="text-xl font-semibold text-black mb-2">{item.title}</h3>
-                            <p className="text-gray-700">{item.desc}</p>
-                        </motion.div>
-                    ))}
-                </div>
-            </section>
-            {/* Sección Clientes Felices (Carrusel) */}
-            <section className="py-20 px-6 bg-[#f0f4ff] relative" id="testimonios">
-                <motion.h2 
-                    className="text-4xl font-extrabold text-center text-black mb-12"
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                >
-                    Clientes Felices
-                </motion.h2>
-                <div className="max-w-6xl mx-auto relative">
-                    <SlickSlider
-                        dots={true}
-                        infinite={true}
-                        autoplay={true}
-                        speed={800}
-                        autoplaySpeed={5000}
-                        slidesToShow={3}
-                        slidesToScroll={1}
-                        arrows={true}
-                        prevArrow={<PrevArrow />}
-                        nextArrow={<NextArrow />}
-                        responsive={[
-                            { breakpoint: 1024, settings: { slidesToShow: 2 } },
-                            { breakpoint: 640, settings: { slidesToShow: 1 } },
-                        ]}
-                    >
-                        {[
-                            {
-                                name: "Lucía Martínez",
-                                image: "/img/img-testimonios/persona2.jpg",
-                                text: "¡Increíble servicio! Mi pedido llegó en menos de una hora y en perfecto estado.",
-                            },
-                            {
-                                name: "Carlos Torres",
-                                image: "/img/img-testimonios/persona1.jpg",
-                                text: "Me encantó la variedad de productos. Todo fue rápido, seguro y confiable.",
-                            },
-                            {
-                                name: "Ana González",
-                                image: "/img/img-testimonios/persona3.jpg",
-                                text: "Mis mascotas ahora reciben sus productos a domicilio sin estrés. ¡Gracias!",
-                            },
-                            {
-                                name: "Javier Huamán",
-                                image: "/img/img-testimonios/persona4.jpg",
-                                text: "Servicio 10/10. Repetiré sin duda. Muy recomendado.",
-                            },
-                            {
-                                name: "Franco López",
-                                image: "/img/img-testimonios/persona5.jpg",
-                                text: "Gran atención y productos de calidad. ¡Felicitaciones al equipo!",
-                            },
-                        ].map((item, i) => (
-                            <div key={i} className="px-4">
-                                <motion.div 
-                                    className="bg-white border border-gray-300 rounded-2xl shadow-md p-6 flex flex-col items-center text-center transition hover:shadow-lg h-full"
-                                    whileHover={{ scale: 1.02 }}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.1 * i }}
-                                >
-                                    <img
-                                        src={item.image}
-                                        alt={item.name}
-                                        className="w-24 h-24 rounded-full object-cover mb-4 border-2 border-blue-600"
-                                    />
-                                    <p className="text-gray-700 italic mb-4">"{item.text}"</p>
-                                    <p className="font-semibold text-indigo-700">{item.name}</p>
-                                </motion.div>
-                            </div>
-                        ))}
-                    </SlickSlider>
-                </div>
-            </section>
+  // Función para cambiar slide
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
+  };
 
-            {/* FAQs Mejoradas */}
-            <section className="py-20 px-6 bg-[#fffaf4]" id="faq">
-                <motion.h2 
-                    className="text-4xl font-bold text-center text-black mb-14"
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                >
-                    Preguntas Frecuentes
-                </motion.h2>
-                <div className="max-w-3xl mx-auto space-y-6">
-                    {faqs.map((faq, index) => (
-                        <motion.div
-                            key={index}
-                            className="bg-white border border-black rounded-xl shadow transition hover:shadow-md"
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.1 * index }}
-                        >
-                            <details className="group p-5 cursor-pointer open:bg-blue-50 transition-all duration-300">
-                                <summary className="flex justify-between items-center font-semibold text-black text-lg">
-                                    {faq.question}
-                                    <span className="text-black group-open:rotate-180 transition-transform duration-300">
-                                        ▼
-                                    </span>
-                                </summary>
-                                <p className="mt-3 text-gray-700">{faq.answer}</p>
-                            </details>
-                        </motion.div>
-                    ))}
-                </div>
-            </section>
-           
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
+  };
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Hero Section con Carrusel */}
+      <section className="relative h-[500px] md:h-[600px] overflow-hidden">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentSlide}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5 }}
+            className="absolute inset-0 w-full h-full"
+            style={{
+              background: `${slides[currentSlide].bg}, url(${slides[currentSlide].image}) center/cover`
+            }}
+          >
+            <div className="absolute inset-0 bg-black/20"></div>
+          </motion.div>
+        </AnimatePresence>
+
+        <div className="relative z-10 flex flex-col items-center justify-center h-full text-center text-white px-4">
+          <motion.h1 
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="text-4xl md:text-6xl font-bold mb-4"
+          >
+            {slides[currentSlide].title}
+          </motion.h1>
+          <motion.p 
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.4 }}
+            className="text-xl md:text-2xl mb-8 max-w-2xl"
+          >
+            {slides[currentSlide].subtitle}
+          </motion.p>
+          <motion.button
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.6 }}
+            className="bg-[#ec4899] hover:bg-[#db2777] text-white font-bold py-3 px-8 rounded-full text-lg transition-colors duration-300 shadow-lg"
+          >
+            {slides[currentSlide].cta}
+          </motion.button>
         </div>
-    );
+
+        {/* Controles del carrusel */}
+        <button onClick={prevSlide} className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/20 text-white p-2 rounded-full backdrop-blur-sm z-20">
+          <ChevronLeft size={24} />
+        </button>
+        <button onClick={nextSlide} className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/20 text-white p-2 rounded-full backdrop-blur-sm z-20">
+          <ChevronRight size={24} />
+        </button>
+
+        {/* Indicadores */}
+        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
+          {slides.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentSlide(index)}
+              className={`w-3 h-3 rounded-full ${currentSlide === index ? 'bg-white' : 'bg-white/50'}`}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* Beneficios */}
+      <section className="py-12 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="text-center">
+              <div className="bg-gradient-to-r from-[#0B7BAF] to-[#5D4BA8] p-3 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                <Truck size={28} className="text-white" />
+              </div>
+              <h3 className="text-lg font-semibold mb-2">Envío Gratis</h3>
+              <p className="text-gray-600">En compras superiores a $50</p>
+            </div>
+            <div className="text-center">
+              <div className="bg-gradient-to-r from-[#5D4BA8] to-[#C50C9E] p-3 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                <RotateCw size={28} className="text-white" />
+              </div>
+              <h3 className="text-lg font-semibold mb-2">Devoluciones</h3>
+              <p className="text-gray-600">30 días para devoluciones</p>
+            </div>
+            <div className="text-center">
+              <div className="bg-gradient-to-r from-[#C50C9E] to-[#0B7BAF] p-3 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                <Shield size={28} className="text-white" />
+              </div>
+              <h3 className="text-lg font-semibold mb-2">Pago Seguro</h3>
+              <p className="text-gray-600">Transacciones 100% seguras</p>
+            </div>
+            <div className="text-center">
+              <div className="bg-gradient-to-r from-[#0B7BAF] to-[#C50C9E] p-3 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                <Heart size={28} className="text-white" />
+              </div>
+              <h3 className="text-lg font-semibold mb-2">Hecho con Amor</h3>
+              <p className="text-gray-600">Diseños exclusivos</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Categorías */}
+<section className="py-16">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 className="text-3xl font-bold text-center mb-12">Nuestras Categorías</h2>
+
+    <div className="flex justify-center">
+      {categories.map((category, index) => (
+        <Link key={index} to={category.path} className="w-full max-w-2xl">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.1 }}
+            className="group relative overflow-hidden rounded-2xl shadow-xl cursor-pointer"
+          >
+            <img 
+              src={category.image} 
+              alt={category.name}
+              className="w-full h-[450px] object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-6">
+              <h3 className="text-white text-4xl font-bold">{category.name}</h3>
+              <p className="text-gray-200 text-lg">{category.items}</p>
+            </div>
+          </motion.div>
+        </Link>
+      ))}
+    </div>
+  </div>
+</section>
+
+
+   {/* Productos Destacados */}
+<section className="py-16 bg-gray-50">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="text-center mb-12">
+      <h2 className="text-3xl font-bold mb-4">Productos Destacados</h2>
+      <p className="text-gray-600 max-w-2xl mx-auto">
+        Descubre nuestras prendas más populares y trending en la temporada
+      </p>
+    </div>
+
+    <div className="flex flex-wrap justify-center gap-8">
+      {products.map((product) => (
+        <motion.div
+          key={product.id}
+          whileHover={{ y: -5 }}
+          className="bg-white rounded-xl shadow-md overflow-hidden group w-full sm:w-[300px] md:w-[260px] lg:w-[250px]"
+        >
+          <div className="relative overflow-hidden">
+            <img
+              src={product.image}
+              alt={product.name}
+              className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <button className="absolute top-4 right-4 bg-white rounded-full p-2 shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <Heart size={20} className="text-gray-600" />
+            </button>
+            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
+              <div className="flex items-center">
+                {[...Array(5)].map((_, i) => (
+                  <Star
+                    key={i}
+                    size={16}
+                    className={
+                      i < Math.floor(product.rating)
+                        ? "text-yellow-400 fill-yellow-400"
+                        : "text-gray-300"
+                    }
+                  />
+                ))}
+                <span className="text-white text-sm ml-2">
+                  {product.rating}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="p-4">
+            <p className="text-gray-500 text-sm">{product.category}</p>
+            <h3 className="font-semibold text-lg mt-1 mb-2">{product.name}</h3>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-2">
+                <span className="text-[#C50C9E] font-bold">
+                  ${product.price}
+                </span>
+                <span className="text-gray-400 line-through text-sm">
+                  ${product.oldPrice}
+                </span>
+              </div>
+              <button className="bg-[#ec4899] hover:bg-[#169e34] text-white p-2 rounded-full transition-colors duration-300">
+                <ShoppingBag size={18} />
+              </button>
+            </div>
+          </div>
+        </motion.div>
+      ))}
+    </div>
+
+
+          <div className="text-center mt-12">
+            <Link to="/vestidos">
+            <button className="bg-gradient-to-r from-[#0B7BAF] to-[#C50C9E] text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 hover:shadow-lg">
+                Ver Todos los Productos
+            </button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter */}
+      <section className="py-16" style={{
+        background: "linear-gradient(to right, rgba(11, 123, 175, 0.1), rgba(93, 75, 168, 0.1), rgba(197, 12, 158, 0.1))"
+      }}>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold mb-4">Suscríbete a Nuestro Newsletter</h2>
+          <p className="text-gray-600 mb-8">Recibe las últimas tendencias, novedades y ofertas exclusivas directamente en tu email.</p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <input 
+              type="email" 
+              placeholder="Tu correo electrónico" 
+              className="px-4 py-3 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#ec4899] flex-grow max-w-md"
+            />
+            <button className="bg-[#ec4899] hover:bg-[#db2777] text-white font-semibold py-3 px-8 rounded-full transition-colors duration-300 whitespace-nowrap">
+              Suscribirse
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+              <h3 className="text-2xl font-bold mb-4">Moon Fashion<span className="text-[#ec4899]">🌸</span></h3>
+              <p className="text-gray-400">Tu tienda de moda femenina con las últimas tendencias y diseños exclusivos.</p>
+            </div>
+            
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Enlaces Rápidos</h4>
+              <ul className="space-y-2">
+                <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Inicio</a></li>
+                <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Productos</a></li>
+                <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Categorías</a></li>
+                <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Ofertas</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Atención al Cliente</h4>
+              <ul className="space-y-2">
+                <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Contacto</a></li>
+                <li><a href="#" className="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
+                <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Envíos</a></li>
+                <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Devoluciones</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Contacto</h4>
+              <address className="text-gray-400 not-italic">
+                <p>Av. de la Moda 123</p>
+                <p>Buenos Aires, Argentina</p>
+                <p className="mt-2">info@moonfashion.com</p>
+                <p>+54 11 2345-6789</p>
+              </address>
+            </div>
+          </div>
+          
+          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+            <p>© 2023 Moon Fashion. Todos los derechos reservados.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
 };
 
 export default Home;
